@@ -3,7 +3,35 @@
   "WorkspaceRootPath": "C:\\Users\\tobif\\Robo Nancee\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|c:\\users\\tobif\\robo nancee\\assets\\scripts\\systems\\rewindsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|C:\\Users\\tobif\\Robo Nancee\\assets\\scripts\\enemies\\wavespawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemies\\wavespawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|c:\\users\\tobif\\robo nancee\\assets\\scripts\\factories\\enemyfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\factories\\enemyfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|C:\\Users\\tobif\\Robo Nancee\\assets\\scripts\\core\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\core\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|C:\\Users\\tobif\\Robo Nancee\\assets\\scripts\\player\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|C:\\Users\\tobif\\Robo Nancee\\assets\\scripts\\pools\\enemypool.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\pools\\enemypool.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|C:\\Users\\tobif\\Robo Nancee\\assets\\scripts\\enemies\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemies\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|C:\\Users\\tobif\\Robo Nancee\\assets\\scripts\\core\\gamestatemachine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\core\\gamestatemachine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|C:\\Users\\tobif\\Robo Nancee\\assets\\scripts\\systems\\rewindsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F6DB6803-ECFA-A8EB-B1C8-375485E659EA}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\systems\\rewindsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -17,6 +45,100 @@
           "SelectedChildIndex": 2,
           "Children": [
             {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PlayerController.cs",
+              "DocumentMoniker": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Player\\PlayerController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\PlayerController.cs",
+              "ToolTip": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Player\\PlayerController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Player\\PlayerController.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAiwEwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T19:33:48.627Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EnemyPool.cs",
+              "DocumentMoniker": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Pools\\EnemyPool.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Pools\\EnemyPool.cs",
+              "ToolTip": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Pools\\EnemyPool.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Pools\\EnemyPool.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T00:46:10.9Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WaveSpawner.cs",
+              "DocumentMoniker": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Enemies\\WaveSpawner.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Enemies\\WaveSpawner.cs",
+              "ToolTip": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Enemies\\WaveSpawner.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Enemies\\WaveSpawner.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T00:45:43.211Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Enemy.cs",
+              "DocumentMoniker": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Enemies\\Enemy.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Enemies\\Enemy.cs",
+              "ToolTip": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Enemies\\Enemy.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Enemies\\Enemy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T00:45:24.905Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GameManager.cs",
+              "DocumentMoniker": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Core\\GameManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Core\\GameManager.cs",
+              "ToolTip": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Core\\GameManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Core\\GameManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T20:03:58.893Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EnemyFactory.cs",
+              "DocumentMoniker": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Factories\\EnemyFactory.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Factories\\EnemyFactory.cs",
+              "ToolTip": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Factories\\EnemyFactory.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Factories\\EnemyFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T00:52:26.257Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GameStateMachine.cs",
+              "DocumentMoniker": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Core\\GameStateMachine.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Core\\GameStateMachine.cs",
+              "ToolTip": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Core\\GameStateMachine.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Core\\GameStateMachine.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAA2wGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T20:20:26.483Z",
+              "IsPinned": true
+            },
+            {
               "$type": "Bookmark",
               "Name": "ST:0:0:{269a02dc-6af8-11d3-bdc4-00c04f688e50}"
             },
@@ -26,16 +148,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 7,
               "Title": "RewindSystem.cs",
               "DocumentMoniker": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Systems\\RewindSystem.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Systems\\RewindSystem.cs",
               "ToolTip": "C:\\Users\\tobif\\Robo Nancee\\Assets\\Scripts\\Systems\\RewindSystem.cs",
               "RelativeToolTip": "Assets\\Scripts\\Systems\\RewindSystem.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAAA8wEEAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-08T00:42:46.945Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-08T00:42:46.945Z"
             }
           ]
         }

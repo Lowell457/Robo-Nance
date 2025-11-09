@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 
 public class WaveSpawner : MonoBehaviour
 {
@@ -9,7 +8,8 @@ public class WaveSpawner : MonoBehaviour
     public int waves = 5;
     public int enemiesPerWave = 10;
     public string enemyType = "melee";
-    public IEnemyFactory factory;
+
+    IEnemyFactory factory;
 
     void Start()
     {
@@ -21,7 +21,7 @@ public class WaveSpawner : MonoBehaviour
     {
         for (int w = 0; w < waves; w++)
         {
-            GameEvents.OnWaveStarted?.Invoke();
+            Debug.Log($"Starting wave {w + 1}");
             for (int i = 0; i < enemiesPerWave; i++)
             {
                 var sp = spawnPoints[Random.Range(0, spawnPoints.Length)];
@@ -29,7 +29,8 @@ public class WaveSpawner : MonoBehaviour
                 yield return new WaitForSeconds(0.5f);
             }
             yield return new WaitForSeconds(timeBetweenWaves);
-            GameEvents.OnWaveEnded?.Invoke();
         }
+
+        Debug.Log("All waves completed!");
     }
 }

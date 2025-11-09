@@ -1,10 +1,11 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "SO/WeaponType")]
+[CreateAssetMenu(fileName = "NewWeaponType", menuName = "Weapons/WeaponType")]
 public class WeaponType : ScriptableObject
 {
     public string weaponName;
     public float damage;
-    public float cooldown = 0.5f;
+    public float cooldown;
+    public float range;
     public BulletData bulletData;
 }

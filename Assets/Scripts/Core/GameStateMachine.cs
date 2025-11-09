@@ -23,21 +23,58 @@ public class GameStateMachine
 public class MainMenuState : GameState
 {
     public MainMenuState(GameStateMachine m, GameManager g) : base(m, g) { }
-    public override void Enter() { UIManager.I.ShowInfo("Press Enter to Start"); }
-    public override void Tick() { if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Return)) machine.ChangeState(new PlayingState(machine, gm)); }
+    public override void Enter() 
+    { 
+        UIManager.I.ShowInfo("Press Enter to Start"); 
+    }
+    public override void Tick() 
+    { 
+        if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Return)) 
+        {
+            machine.ChangeState(new PlayingState(machine, gm));
+        }
+    }
 }
 
 public class PlayingState : GameState
 {
     public PlayingState(GameStateMachine m, GameManager g) : base(m, g) { }
-    public override void Enter() { UIManager.I.ShowInfo("Good luck!"); }
+    public override void Enter() 
+    { 
+        UIManager.I.ShowInfo("Good luck!"); 
+    }
+
+    public override void Tick()
+    {
+        if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Escape))
+        {
+            machine.ChangeState(new PausedState(machine, gm));
+            return;
+        }
+    }
 }
 
 public class PausedState : GameState
 {
     public PausedState(GameStateMachine m, GameManager g) : base(m, g) { }
-    public override void Enter() { UnityEngine.Time.timeScale = 0f; UIManager.I.ShowInfo("Paused"); }
-    public override void Exit() { UnityEngine.Time.timeScale = 1f; }
+    public override void Enter() 
+    { 
+        UnityEngine.Time.timeScale = 0f; 
+        UIManager.I.ShowInfo("Paused - Press ESC to Resume"); 
+    }
+
+    public override void Tick()
+    {
+        if (UnityEngine.Input.GetKey(UnityEngine.KeyCode.Escape))
+        {
+            machine.ChangeState(new PlayingState(machine, gm));
+        }
+    }
+
+    public override void Exit()
+    { 
+        UnityEngine.Time.timeScale = 1f; 
+    }
 }
 
 public class GameOverState : GameState
@@ -48,4 +85,13 @@ public class GameOverState : GameState
     {
         UIManager.I.ShowInfo(win ? $"You win! Score: {gm.enemiesKilled}" : $"You died! Score: {gm.enemiesKilled}");
     }
+
+    public override void Tick()
+    {
+        if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Return))
+        {
+            gm.RestartGame();
+        }
+    }
+
 }

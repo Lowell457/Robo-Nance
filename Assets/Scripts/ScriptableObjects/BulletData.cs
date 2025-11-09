@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "SO/BulletData")]
+[CreateAssetMenu(fileName = "NewBulletData", menuName = "Weapons/BulletData")]
 public class BulletData : ScriptableObject
 {
     public Sprite sprite;

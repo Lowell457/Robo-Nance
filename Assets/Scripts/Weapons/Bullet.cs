@@ -7,7 +7,10 @@ public class Bullet : MonoBehaviour
     BulletData data;
     float lifeTimer;
 
-    void Awake() { rb = GetComponent<Rigidbody2D>(); }
+    void Awake() 
+    { 
+        rb = GetComponent<Rigidbody2D>(); 
+    }
 
     public void Initialize(Vector2 pos, Vector2 dir, BulletData data)
     {
@@ -16,7 +19,6 @@ public class Bullet : MonoBehaviour
         this.data = data;
         lifeTimer = data.lifetime;
         rb.velocity = dir * data.speed;
-        // set sprite from data if applicable
         var sr = GetComponent<SpriteRenderer>();
         if (sr && data.sprite) sr.sprite = data.sprite;
     }

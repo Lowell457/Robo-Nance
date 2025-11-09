@@ -21,8 +21,13 @@ public class Enemy : MonoBehaviour
     public virtual void Die()
     {
         GameManager.I.AddScore(scoreValue);
-        gameObject.SetActive(false);
+
+        if (EnemyPool.I != null)
+            EnemyPool.I.Despawn(this);
+        else
+            gameObject.SetActive(false);
     }
+
 
     void Update()
     {

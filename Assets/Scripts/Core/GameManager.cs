@@ -6,7 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager I { get; private set; }
 
     public int enemiesKilled { get; private set; }
-    public float gameTime = 180f; // total time to survive
+    public float gameTime = 60f; // total time to survive
     public float timeLeft;
     public bool IsRewinding => rewindSystem != null && rewindSystem.IsRewinding;
 
@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     public RewindSystem rewindSystem;
 
     public GameStateMachine stateMachine;
+
+    public WaveSpawner waveSpawner;
 
     void Awake()
     {
@@ -65,8 +67,10 @@ public class GameManager : MonoBehaviour
         stateMachine.ChangeState(new GameOverState(stateMachine, this, false));
     }
 
-    public void Restart()
+    public void RestartGame()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        UnityEngine.SceneManagement.SceneManager.LoadScene(
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
     }
+
 }

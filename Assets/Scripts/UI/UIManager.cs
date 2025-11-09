@@ -9,6 +9,19 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI infoText;
 
+    void Start()
+    {
+        if (GameManager.I != null)
+        {
+            UpdateHealth(GameManager.I.rewindSystem != null && GameManager.I.rewindSystem.GetComponent<RewindSystem>() != null
+                ? FindObjectOfType<PlayerController>().health
+                : 100);
+            UpdateScore(GameManager.I.enemiesKilled);
+            UpdateTime(GameManager.I.timeLeft);
+        }
+    }
+
+
     void Awake()
     {
         if (I != null && I != this) { Destroy(gameObject); return; }
@@ -29,7 +42,7 @@ public class UIManager : MonoBehaviour
         GameEvents.OnTimeChanged -= UpdateTime;
     }
 
-    void UpdateHealth(int hp) => healthText.text = $"HP: {hp}";
+    public void UpdateHealth(int hp) => healthText.text = $"HP: {hp}";
     void UpdateScore(int score) => scoreText.text = $"Score: {score}";
     void UpdateTime(float t) => timeText.text = $"Time: {Mathf.CeilToInt(t)}s";
 

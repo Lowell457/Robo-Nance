@@ -6,6 +6,10 @@ public class PlayerController : MonoBehaviour
     public int maxHealth = 100;
     public int health;
     public float speed = 5f;
+    public GameObject swordSlashPrefab;
+    public GameObject laserBeamPrefab;
+    public WeaponType bowData;
+    public WeaponType laserData;
 
     public Vector2 MovementInput { get; private set; }
     public bool AttackPressed { get; private set; }
@@ -14,6 +18,14 @@ public class PlayerController : MonoBehaviour
     public PlayerStateMachine stateMachine;
     IWeaponStrategy currentWeapon;
     float attackTimer;
+
+    public GameObject bowVisual;
+    public GameObject laserVisual;
+
+    //Keeps track of current weapon type
+    private enum WeaponKind { Sword, Bow, Laser}
+    private WeaponKind currentKind = WeaponKind.Sword;
+
 
     void Awake()
     {
@@ -24,21 +36,48 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        // default weapon from some factory/config
-        currentWeapon = new SwordAttack(25f);
+        currentWeapon = new SwordAttack(25f, swordSlashPrefab);
+        currentKind = WeaponKind.Sword;
+        UpdateWeaponVisual();
         stateMachine.ChangeState(new IdleState(this, stateMachine));
     }
 
     void Update()
     {
-        ReadInput();
-        if (attackTimer > 0) attackTimer -= Time.deltaTime;
-        stateMachine.Tick();
+        if (GameManager.I.stateMachine.Current is PlayingState)
+        {
+            ReadInput();
+            if (attackTimer > 0) attackTimer -= Time.deltaTime;
+            stateMachine.Tick();
+        }
+        else
+        {
+            rb.velocity = Vector2.zero;
+        }
 
-        // swap weapons by keys (example)
-        if (Input.GetKeyDown(KeyCode.Alpha1)) currentWeapon = new SwordAttack(25f);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) currentWeapon = new BowAttack(Resources.Load<WeaponType>("SO/Bow"));
-        if (Input.GetKeyDown(KeyCode.Alpha3)) currentWeapon = new LaserAttack(15f);
+        // swap weapons by keys
+        if (Input.GetKeyDown(KeyCode.Alpha1)) 
+        {
+            currentWeapon = new SwordAttack(25f, swordSlashPrefab);
+            currentKind = WeaponKind.Sword;
+            UpdateWeaponVisual();
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2)) 
+        {
+            currentWeapon = new BowAttack((bowData));
+            currentKind = WeaponKind.Bow;
+            UpdateWeaponVisual();
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            currentWeapon = new LaserAttack(laserBeamPrefab, 15f, 0.9f, 12f);
+            currentKind = WeaponKind.Laser;
+            UpdateWeaponVisual();
+        }
+
+
+
+        RotateWeaponVisual();
     }
 
     void ReadInput()
@@ -58,7 +97,9 @@ public class PlayerController : MonoBehaviour
     public void PerformAttack()
     {
         if (attackTimer > 0) return;
-        Vector2 aim = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position);
+        Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        mouseWorld.z = 0;
+        Vector2 aim = ((Vector2)mouseWorld - (Vector2)transform.position);
         currentWeapon.Attack(transform, aim);
         attackTimer = currentWeapon.GetCooldown();
     }
@@ -68,16 +109,55 @@ public class PlayerController : MonoBehaviour
         health -= dmg;
         GameManager.I.PlayerDamaged(health);
         if (health <= 0) stateMachine.ChangeState(new DeadState(this, stateMachine));
+        UIManager.I.UpdateHealth(health);
+    }
+
+    public void Heal(int dmg)
+    {
+        health = Mathf.Min(maxHealth, health + dmg);
+        UIManager.I.UpdateHealth(health);
     }
 
     public void OnDeath()
     {
         rb.velocity = Vector2.zero;
-        // play death, disable input, etc.
     }
 
     void OnDrawGizmosSelected()
     {
-        // optional: draw melee range etc.
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, 1f);
     }
+
+    void UpdateWeaponVisual()
+    {
+        if (bowVisual)
+        {
+            bowVisual.SetActive(currentKind == WeaponKind.Bow);
+        }
+        if (laserVisual)
+        {
+            laserVisual.SetActive(currentKind == WeaponKind.Laser);
+        }
+    }
+
+    void RotateWeaponVisual()
+    {
+        Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector2 dir = (mouseWorld - transform.position);
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+
+        if (bowVisual && bowVisual.activeSelf)
+        {
+            bowVisual.transform.rotation = Quaternion.Euler(0, 0, angle);
+            bowVisual.transform.localPosition = dir.normalized * 0.5f;
+        }
+
+        if (laserVisual && laserVisual.activeSelf)
+        {
+            laserVisual.transform.rotation = Quaternion.Euler(0, 0, angle);
+            laserVisual.transform.localPosition = dir.normalized * 0.5f;
+        }
+    }
+
 }
