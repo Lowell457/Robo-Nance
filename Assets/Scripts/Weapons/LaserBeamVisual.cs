@@ -4,7 +4,7 @@ using System.Collections;
 [RequireComponent(typeof(SpriteRenderer))]
 public class LaserBeamVisual : MonoBehaviour
 {
-    public float lifetime = 0.2f; // Short beam flash
+    public float lifetime = 0.2f; 
     SpriteRenderer sr;
     Vector3 baseScale;
 
@@ -26,23 +26,23 @@ public class LaserBeamVisual : MonoBehaviour
         float dist = dir.magnitude;
         if (dist < 0.01f) dist = 0.1f;
 
-        // Position beam midpoint
+       
         transform.position = worldStart + dir * 0.5f;
 
-        // Rotate to face target
+     
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angle);
 
-        // Scale to match distance
+
         float spriteWidth = sr.sprite ? sr.sprite.bounds.size.x : 1f;
         float scaleX = dist / spriteWidth;
         transform.localScale = new Vector3(scaleX * baseScale.x, baseScale.y, baseScale.z);
 
-        // Make sure it renders on top
-        sr.sortingLayerName = "UI"; // or "Foreground"
+
+        sr.sortingLayerName = "UI"; 
         sr.sortingOrder = 500;
 
-        // Bright cyan color
+
         sr.color = new Color(0f, 1f, 1f, 1f);
 
         StartCoroutine(FadeAndDestroy());

@@ -14,14 +14,13 @@ public class SwordAttack : IWeaponStrategy
     }
     public void Attack(Transform origin, Vector2 aim)
     {
-        // spawn slash effect
+
         if (slashPrefab != null)
         {
             var slash = GameObject.Instantiate(slashPrefab, origin.position + (Vector3)aim.normalized * range * 0.5f, Quaternion.identity);
             slash.transform.right = aim;
         }
 
-        // melee hit detection
         Collider2D[] hits = Physics2D.OverlapCircleAll(origin.position + (Vector3)aim.normalized * range * 0.5f, range);
         foreach (var c in hits)
         {

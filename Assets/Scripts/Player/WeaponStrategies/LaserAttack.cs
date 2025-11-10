@@ -6,7 +6,7 @@ public class LaserAttack : IWeaponStrategy
     float cooldown;
     float range;
 
-    // Reference to your prefab with SpriteRenderer + LaserBeamVisual
+
     GameObject laserPrefab;
 
     public LaserAttack(GameObject prefab, float dmg = 10f, float cd = 0.9f, float rng = 10f)
@@ -20,7 +20,7 @@ public class LaserAttack : IWeaponStrategy
     public void Attack(Transform origin, Vector2 aim)
     {
         Vector2 dir = aim.normalized;
-        Vector2 start = (Vector2)origin.position + dir * 0.5f; // start a bit in front of the player
+        Vector2 start = (Vector2)origin.position + dir * 0.5f;
         Vector2 end = start + dir * range;
 
         RaycastHit2D hit = Physics2D.Raycast(start, dir, range);
@@ -33,7 +33,6 @@ public class LaserAttack : IWeaponStrategy
                 e.TakeDamage((int)damage);
         }
 
-        // Spawn the beam visual
         if (laserPrefab != null)
         {
             var beamObj = GameObject.Instantiate(laserPrefab);

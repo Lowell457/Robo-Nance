@@ -6,7 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager I { get; private set; }
 
     public int enemiesKilled { get; private set; }
-    public float gameTime = 60f; // total time to survive
+    public float gameTime = 90f;
     public float timeLeft;
     public bool IsRewinding => rewindSystem != null && rewindSystem.IsRewinding;
 

@@ -17,7 +17,7 @@ public class SwordSlash : MonoBehaviour
 
     private void OnDisable()
     {
-        // Cancel the invoke in case it's disabled manually before lifetime expires
+      
         CancelInvoke();
     }
 }

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7033918473818893033}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -169,6 +169,12 @@ MonoBehaviour:
   maxHealth: 100
   health: 0
   speed: 5
+  swordSlashPrefab: {fileID: 0}
+  laserBeamPrefab: {fileID: 0}
+  bowData: {fileID: 0}
+  laserData: {fileID: 0}
+  bowVisual: {fileID: 0}
+  laserVisual: {fileID: 0}
 --- !u!1 &2358913322355548978
 GameObject:
   m_ObjectHideFlags: 0

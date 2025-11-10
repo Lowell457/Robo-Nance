@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public abstract class GameState
 {
     protected GameStateMachine machine;
@@ -11,87 +13,107 @@ public abstract class GameState
 public class GameStateMachine
 {
     public GameState Current { get; private set; }
+
     public void ChangeState(GameState next)
     {
         Current?.Exit();
         Current = next;
         Current?.Enter();
     }
+
     public void Tick() => Current?.Tick();
 }
+
 
 public class MainMenuState : GameState
 {
     public MainMenuState(GameStateMachine m, GameManager g) : base(m, g) { }
-    public override void Enter() 
-    { 
-        UIManager.I.ShowInfo("Press Enter to Start"); 
+
+    public override void Enter()
+    {
+        UIManager.I.ShowInfo("Press Enter to Start");
     }
-    public override void Tick() 
-    { 
-        if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Return)) 
+
+    public override void Tick()
+    {
+        if (Input.GetKeyDown(KeyCode.Return))
         {
+    
+            UIManager.I.HideInfo();
+
+   
             machine.ChangeState(new PlayingState(machine, gm));
+
+  
+            UIManager.I.ShowInfoTemp("Good Luck!", 2f);
         }
     }
 }
+
 
 public class PlayingState : GameState
 {
     public PlayingState(GameStateMachine m, GameManager g) : base(m, g) { }
-    public override void Enter() 
-    { 
-        UIManager.I.ShowInfo("Good luck!"); 
-    }
 
     public override void Tick()
     {
-        if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Escape))
+    
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
             machine.ChangeState(new PausedState(machine, gm));
-            return;
         }
     }
 }
 
+
 public class PausedState : GameState
 {
     public PausedState(GameStateMachine m, GameManager g) : base(m, g) { }
-    public override void Enter() 
-    { 
-        UnityEngine.Time.timeScale = 0f; 
-        UIManager.I.ShowInfo("Paused - Press ESC to Resume"); 
+
+    public override void Enter()
+    {
+        Time.timeScale = 0f;
+        UIManager.I.ShowInfo("Paused - Press ESC to Resume");
     }
 
     public override void Tick()
     {
-        if (UnityEngine.Input.GetKey(UnityEngine.KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
             machine.ChangeState(new PlayingState(machine, gm));
         }
     }
 
     public override void Exit()
-    { 
-        UnityEngine.Time.timeScale = 1f; 
+    {
+        Time.timeScale = 1f;
+      
+        UIManager.I.HideInfo();
     }
 }
+
 
 public class GameOverState : GameState
 {
     private bool win;
-    public GameOverState(GameStateMachine m, GameManager g, bool win) : base(m, g) { this.win = win; }
+
+    public GameOverState(GameStateMachine m, GameManager g, bool win) : base(m, g)
+    {
+        this.win = win;
+    }
+
     public override void Enter()
     {
-        UIManager.I.ShowInfo(win ? $"You win! Score: {gm.enemiesKilled}" : $"You died! Score: {gm.enemiesKilled}");
+        UIManager.I.ShowInfo(win
+            ? $"You win! Score: {gm.enemiesKilled}"
+            : $"You died! Score: {gm.enemiesKilled}");
     }
 
     public override void Tick()
     {
-        if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Return))
+        if (Input.GetKeyDown(KeyCode.Return))
         {
             gm.RestartGame();
         }
     }
-
 }

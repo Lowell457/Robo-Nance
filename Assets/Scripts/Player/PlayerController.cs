@@ -22,10 +22,8 @@ public class PlayerController : MonoBehaviour
     public GameObject bowVisual;
     public GameObject laserVisual;
 
-    //Keeps track of current weapon type
-    private enum WeaponKind { Sword, Bow, Laser}
+    private enum WeaponKind { Sword, Bow, Laser }
     private WeaponKind currentKind = WeaponKind.Sword;
-
 
     void Awake()
     {
@@ -55,16 +53,16 @@ public class PlayerController : MonoBehaviour
             rb.velocity = Vector2.zero;
         }
 
-        // swap weapons by keys
-        if (Input.GetKeyDown(KeyCode.Alpha1)) 
+
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             currentWeapon = new SwordAttack(25f, swordSlashPrefab);
             currentKind = WeaponKind.Sword;
             UpdateWeaponVisual();
         }
-        if (Input.GetKeyDown(KeyCode.Alpha2)) 
+        if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            currentWeapon = new BowAttack((bowData));
+            currentWeapon = new BowAttack(bowData);
             currentKind = WeaponKind.Bow;
             UpdateWeaponVisual();
         }
@@ -75,8 +73,6 @@ public class PlayerController : MonoBehaviour
             UpdateWeaponVisual();
         }
 
-
-
         RotateWeaponVisual();
     }
 
@@ -84,7 +80,7 @@ public class PlayerController : MonoBehaviour
     {
         MovementInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
         AttackPressed = Input.GetButtonDown("Fire1");
-        // rewind key
+
         if (Input.GetKeyDown(KeyCode.R)) GameManager.I.rewindSystem.StartRewind();
         if (Input.GetKeyUp(KeyCode.R)) GameManager.I.rewindSystem.StopRewind();
     }
@@ -97,6 +93,7 @@ public class PlayerController : MonoBehaviour
     public void PerformAttack()
     {
         if (attackTimer > 0) return;
+
         Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mouseWorld.z = 0;
         Vector2 aim = ((Vector2)mouseWorld - (Vector2)transform.position);
@@ -104,12 +101,20 @@ public class PlayerController : MonoBehaviour
         attackTimer = currentWeapon.GetCooldown();
     }
 
+
     public void TakeDamage(int dmg)
     {
+        if (health <= 0) return; 
+
         health -= dmg;
         GameManager.I.PlayerDamaged(health);
-        if (health <= 0) stateMachine.ChangeState(new DeadState(this, stateMachine));
         UIManager.I.UpdateHealth(health);
+
+        if (health <= 0)
+        {
+            stateMachine.ChangeState(new DeadState(this, stateMachine));
+            OnDeath();
+        }
     }
 
     public void Heal(int dmg)
@@ -121,6 +126,7 @@ public class PlayerController : MonoBehaviour
     public void OnDeath()
     {
         rb.velocity = Vector2.zero;
+        
     }
 
     void OnDrawGizmosSelected()
@@ -131,14 +137,8 @@ public class PlayerController : MonoBehaviour
 
     void UpdateWeaponVisual()
     {
-        if (bowVisual)
-        {
-            bowVisual.SetActive(currentKind == WeaponKind.Bow);
-        }
-        if (laserVisual)
-        {
-            laserVisual.SetActive(currentKind == WeaponKind.Laser);
-        }
+        if (bowVisual) bowVisual.SetActive(currentKind == WeaponKind.Bow);
+        if (laserVisual) laserVisual.SetActive(currentKind == WeaponKind.Laser);
     }
 
     void RotateWeaponVisual()
@@ -159,5 +159,10 @@ public class PlayerController : MonoBehaviour
             laserVisual.transform.localPosition = dir.normalized * 0.5f;
         }
     }
+    public void ApplyKnockback(Vector2 dir, float force)
+    {
 
+        rb.velocity = Vector2.zero;
+        rb.AddForce(dir * force, ForceMode2D.Impulse);
+    }
 }

@@ -12,9 +12,9 @@ public class PowerUp : MonoBehaviour
 
     System.Collections.IEnumerator ApplyToPlayer(PlayerController player)
     {
-        // simple example: speed multiplier
+
         player.speed *= type.speedMultiplier;
-        // modify weapon damage? you'd need access to weapon config
+
         yield return new WaitForSeconds(type.duration);
         player.speed /= type.speedMultiplier;
     }

@@ -47,7 +47,7 @@ public class RewindSystem : MonoBehaviour
     {
         if (player == null) return;
         buffer.Insert(0, new Frame { pos = player.transform.position, vel = playerRb.velocity, hp = player.health, time = Time.time });
-        // drop old
+ 
         float limit = maxRecordTime;
         float age = 0;
         while (buffer.Count * recordDelta > limit && buffer.Count > 0) buffer.RemoveAt(buffer.Count - 1);
@@ -67,7 +67,7 @@ public class RewindSystem : MonoBehaviour
 
     IEnumerator RewindCoroutine()
     {
-        // disable physics while rewinding
+
         playerRb.isKinematic = true;
         int idx = 0;
         while (IsRewinding && idx < buffer.Count)

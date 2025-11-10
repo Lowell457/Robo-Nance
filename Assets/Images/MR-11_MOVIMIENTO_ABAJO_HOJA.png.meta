@@ -202,7 +202,11 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      MR-11_MOVIMIENTO_ABAJO_HOJA_0: 6312052683288490464
+      MR-11_MOVIMIENTO_ABAJO_HOJA_1: -1123777678483407863
+      MR-11_MOVIMIENTO_ABAJO_HOJA_2: 811676027412202591
+      MR-11_MOVIMIENTO_ABAJO_HOJA_3: -314574493343483966
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
